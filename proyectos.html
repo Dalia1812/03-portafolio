@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+    <!-- Comentarios -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyectos destacados de Dalia Rojas">
+    <title>Proyectos | Portafolio de Dalia</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Portafolio de Dalia</h1>
+        <p>Estudiante de Negocios Digitales</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="proyectos.html" class="activo">Proyectos</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="sobre-mi.html">Sobre mí</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+
+        <article class="pagina-simple">
+            <h2>Proyecto de Realidad Aumentada: Queso Alpina</h2>
+            <p>Publicado el <time datetime="2026-11-25">25 de noviembre de 2026</time> por Dalia</p>
+            
+            <p>Este proyecto consiste en una experiencia interactiva de realidad aumentada desarrollada con el motor gráfico Unity. El objetivo principal fue crear una estrategia de marketing digital que vinculara un producto físico (el queso crema Alpina) con una experiencia digital inmersiva, permitiendo al usuario interactuar con el producto de una forma totalmente nueva.</p>
+
+            <p>El funcionamiento inicia cuando el usuario escanea un código QR con la cámara de su dispositivo. Al detectar el marcador, el sistema activa el rastreo de imagen (Image Tracking) y superpone un modelo 3D realista del frasco de queso en el entorno real. La aplicación utiliza las capacidades de Unity para renderizar los gráficos 3D, manejar la iluminación y anclar el objeto a la superficie de forma estable.</p>
+
+            <p>La interacción va más allá de solo ver el objeto. Al tocar el frasco en la pantalla, se desencadenan eventos programados que reproducen una canción temática y despliegan una ficha informativa con los detalles y datos nutricionales del producto. Esto demuestra cómo la realidad aumentada puede enriquecer la experiencia de compra y proporcionar información adicional de manera atractiva y dinámica.</p>
+            
+            <h3>Características principales</h3>
+            <ul>
+                <li>Reconocimiento de imagen y rastreo del código QR mediante la cámara.</li>
+                <li>Renderizado 3D del producto con texturas y luces realistas en Unity.</li>
+                <li>Interacción táctil: reproducción de audio y despliegue de información al tocar el modelo.</li>
+                <li>Integración de elementos multimedia (audio, texto e imagen) en un solo entorno.</li>
+            </ul>
+            
+            <blockquote>
+                <p>«La realidad aumentada no reemplaza la realidad, la enriquece con información y experiencias digitales.»</p>
+                <p>- Dalia Rojas</p>
+            </blockquote>
+
+            <h2>Proyecto de Programación Orientada a Objetos: Concesionaria de Autos</h2>
+            <p>Publicado el <time datetime="2026-11-25">25 de noviembre de 2026</time> por Dalia</p>
+            
+            <p>Este proyecto es un sistema de gestión de ventas para una concesionaria de vehículos. Fue desarrollado utilizando el paradigma de Programación Orientada a Objetos (POO) con Python y la librería PySide6, lo que permitió crear un código modular, reutilizable y fácil de mantener. La interfaz gráfica se diseñó con Qt Designer, generando ventanas independientes para la bienvenida, el catálogo y el registro de ventas.</p>
+
+            <p>La arquitectura del sistema está dividida por clases. Por un lado, se manejan las ventanas (como <code>Concesionaria</code>, <code>Catalogo</code> y <code>Ventas</code>) y, por otro, la lógica de conexión a la base de datos. La navegación entre las ventanas se logra mediante la conexión de eventos (señales y slots) de PySide6, permitiendo al usuario moverse de forma fluida entre el menú principal, el catálogo de autos y el formulario de compra.</p>
+
+            <p>En el módulo de ventas se ingresan los datos del cliente (cédula, teléfono, correo), se selecciona el modelo del vehículo y el sistema calcula automáticamente el subtotal, el IVA y el total a pagar. Una vez confirmada la compra, los datos se envían mediante consultas SQL a una base de datos MySQL local, gestionada a través de XAMPP. De esta forma, cada transacción queda registrada permanentemente en phpMyAdmin, garantizando la persistencia de la información.</p>
+            
+            <h3>Características principales</h3>
+            <ul>
+                <li>Diseño de interfaces gráficas amigables con Qt Designer.</li>
+                <li>Programación Orientada a Objetos (clases, herencia y encapsulamiento).</li>
+                <li>Cálculo automatizado de subtotales, IVA y total a pagar.</li>
+                <li>Gestión y almacenamiento de datos en MySQL a través de XAMPP.</li>
+            </ul>
+            
+            <blockquote>
+                <p>«La programación orientada a objetos nos permite construir sistemas ordenados, reutilizables y fáciles de mantener.»</p>
+                <p>- Dalia Rojas</p>
+            </blockquote>
+        </article>
+
+        <p><a href="index.html">← Volver al inicio</a></p>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Dalia Rojas. Todos los derechos reservados</p>
+        <p>Última actualización: <time datetime="2026-12-01">01 de diciembre de 2026</time></p>
+    </footer>
+</body>
+</html>

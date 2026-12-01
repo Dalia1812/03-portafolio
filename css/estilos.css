@@ -4,12 +4,12 @@
 /* Crear variables*/
 :root{
     /* Colores */
-    --color-primario: #b586b5;         /* Malva pastel */
-    --color-primario-oscuro: #8e658e;  /* Malva oscuro para hover */
-    --color-fondo: #faf5fa;            /* Blanco con un tinte rosado/malva muy sutil */
-    --color-superficie: #ffffff;       /* Blanco puro para las tarjetas */
-    --color-texto: #3d2c3d;            /* Ciruela oscuro para el texto principal */
-    --color-texto-suave: #7a647a;      /* Malva suave para textos secundarios */
+    --color-primario: #b586b5;
+    --color-primario-oscuro: #8e658e;
+    --color-fondo: #faf5fa;
+    --color-superficie: #ffffff;
+    --color-texto: #3d2c3d;
+    --color-texto-suave: #7a647a;
     --color-borde: #ecdcec; 
     /* Tipografía */
     --fuente-texto: "Inter", system-ui, sans-serif;
