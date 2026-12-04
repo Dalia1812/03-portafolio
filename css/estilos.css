@@ -1,17 +1,14 @@
-/* =========================================
-   PORTAFOLIO DE DALIA - CSS FINAL (DINÁMICO)
-   ========================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap");
 
-/* 1. VARIABLES (Colores y medidas) */
+/* 1. VARIABLES */
 :root {
-    --color-primario: #b586b5;         /* Malva pastel */
-    --color-primario-oscuro: #8e658e;  /* Malva oscuro */
-    --color-fondo: #fcf9fc;            /* Fondo casi blanco */
-    --color-superficie: #ffffff;       /* Blanco puro para tarjetas */
-    --color-texto: #3d2c3d;            /* Ciruela oscuro para textos */
-    --color-borde: #ecdcec;            /* Borde clarito */
+    --color-primario: #b586b5;
+    --color-primario-oscuro: #8e658e;
+    --color-fondo: #fcf9fc;
+    --color-superficie: #ffffff;
+    --color-texto: #3d2c3d;
+    --color-borde: #ecdcec;
     
     --fuente-texto: "Inter", sans-serif;
     --fuente-titulos: "Poppins", sans-serif;
@@ -41,7 +38,7 @@ h1, h2, h3, h4 {
 h1 { font-size: 2.5rem; }
 h2 { font-size: 1.8rem; }
 
-/* Estilo general de los h3 (para el resto de páginas) */
+/* Estilo general de los h3 */
 h3 { 
     font-size: 1.3rem; 
     color: var(--color-primario-oscuro); 
@@ -58,7 +55,7 @@ a:hover {
     text-decoration: underline;
 }
 
-/* 3. HEADER Y MENÚ (Estilo editorial) */
+/* 3. HEADER Y MENÚ */
 header {
     background:
         radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18), transparent 45%),
@@ -149,7 +146,7 @@ main {
     padding: 0 1.5rem;
 }
 
-/* 5. CONTENEDORES (Proyectos, contacto, etc) */
+/* 5. CONTENEDORES */
 main > article, .pagina-simple, main > section {
     background-color: var(--color-superficie);
     border-radius: var(--radio);
@@ -158,9 +155,6 @@ main > article, .pagina-simple, main > section {
     margin-bottom: 2rem;
 }
 
-/* =========================================
-   DISEÑO DINÁMICO PARA PROYECTOS, INICIO Y CONTACTO
-   ========================================= */
 main > article h3 {
     display: inline-block;
     background-color: #f5edf5;
@@ -299,7 +293,7 @@ figure:has(video) figcaption {
     opacity: 0.85;
 }
 
-/* --- GALERÍA --- */
+/* GALERÍA */
 .galeria {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -353,7 +347,7 @@ figure:has(video) figcaption {
     transform: translateY(0);
 }
 
-/* 9. DISEÑO DEL PERFIL (Para el index y sobre-mi) */
+/* 9. DISEÑO DEL PERFIL */
 .perfil-inicio {
     display: flex;
     align-items: center;
@@ -384,7 +378,7 @@ figure:has(video) figcaption {
     min-width: 300px;
 }
 
-/* 10. ETIQUETAS (Píldoras de habilidades) */
+/* 10. ETIQUETAS */
 .etiquetas {
     display: flex;
     flex-wrap: wrap;
@@ -408,7 +402,7 @@ figure:has(video) figcaption {
     color: var(--color-superficie);
 }
 
-/* 11. FORMULARIO DE CONTACTO (Dinamismo puro CSS) */
+/* 11. FORMULARIO DE CONTACTO */
 form {
     position: relative;
     max-width: 600px;
@@ -505,7 +499,7 @@ footer {
     margin-top: 3rem;
 }
 
-/* 13. RESPONSIVE (Para celulares) */
+/* 13. RESPONSIVE */
 @media (max-width: 768px) {
     .galeria { grid-template-columns: 1fr; }
     .perfil-inicio, .perfil-cabecera { 
