@@ -24,59 +24,60 @@
     </header>
     
     <main>
-
+        <!-- PROYECTO 1: REALIDAD AUMENTADA -->
         <article class="pagina-simple">
             <h2>Proyecto de Realidad Aumentada: Queso Alpina</h2>
             <p>Publicado el <time datetime="2026-11-25">25 de noviembre de 2026</time> por Dalia</p>
             
-            <p>Este proyecto consiste en una experiencia interactiva de realidad aumentada desarrollada con el motor gráfico Unity. El objetivo principal fue crear una estrategia de marketing digital que vinculara un producto físico (el queso crema Alpina) con una experiencia digital inmersiva, permitiendo al usuario interactuar con el producto de una forma totalmente nueva.</p>
+            <h3>Problema / Objetivo</h3>
+            <p>El objetivo era crear una estrategia de marketing digital innovadora que vinculara un producto físico de consumo masivo (el queso crema Alpina) con una experiencia digital inmersiva. Se buscaba captar la atención del consumidor de una forma más interactiva que los anuncios tradicionales.</p>
 
-            <p>El funcionamiento inicia cuando el usuario escanea un código QR con la cámara de su dispositivo. Al detectar el marcador, el sistema activa el rastreo de imagen (Image Tracking) y superpone un modelo 3D realista del frasco de queso en el entorno real. La aplicación utiliza las capacidades de Unity para renderizar los gráficos 3D, manejar la iluminación y anclar el objeto a la superficie de forma estable.</p>
+            <h3>Mi Rol</h3>
+            <p>Fui la desarrolladora principal de la experiencia. Me encargué de la configuración del entorno en Unity, la integración del modelo 3D y la programación de los eventos de interacción.</p>
 
-            <p>La interacción va más allá de solo ver el objeto. Al tocar el frasco en la pantalla, se desencadenan eventos programados que reproducen una canción temática y despliegan una ficha informativa con los detalles y datos nutricionales del producto. Esto demuestra cómo la realidad aumentada puede enriquecer la experiencia de compra y proporcionar información adicional de manera atractiva y dinámica.</p>
-            
-            <h3>Características principales</h3>
-            <ul>
-                <li>Reconocimiento de imagen y rastreo del código QR mediante la cámara.</li>
-                <li>Renderizado 3D del producto con texturas y luces realistas en Unity.</li>
-                <li>Interacción táctil: reproducción de audio y despliegue de información al tocar el modelo.</li>
-                <li>Integración de elementos multimedia (audio, texto e imagen) en un solo entorno.</li>
-            </ul>
-            
-            <blockquote>
-                <p>«La realidad aumentada no reemplaza la realidad, la enriquece con información y experiencias digitales.»</p>
-                <p>- Dalia Rojas</p>
-            </blockquote>
+            <h3>El Proceso</h3>
+            <p>Primero investigué sobre el rastreo de imágenes y códigos QR. Luego, en Unity, configuré la cámara para detectar el marcador y superponer el modelo tridimensional del frasco. Finalmente, programé el código necesario para que, al detectar un toque (tap) en la pantalla, se activara la reproducción de una canción y se desplegara una interfaz con la información del producto.</p>
 
-            <h2>Proyecto de Programación Orientada a Objetos: Concesionaria de Autos</h2>
-            <p>Publicado el <time datetime="2026-11-25">25 de noviembre de 2026</time> por Dalia</p>
-            
-            <p>Este proyecto es un sistema de gestión de ventas para una concesionaria de vehículos. Fue desarrollado utilizando el paradigma de Programación Orientada a Objetos (POO) con Python y la librería PySide6, lo que permitió crear un código modular, reutilizable y fácil de mantener. La interfaz gráfica se diseñó con Qt Designer, generando ventanas independientes para la bienvenida, el catálogo y el registro de ventas.</p>
+            <h3>Resultados y Aprendizajes</h3>
+            <p>El resultado fue una experiencia de RA fluida y funcional. Aprendí la importancia de la optimización de recursos (el modelo 3D no debía pesar demasiado) y cómo la tecnología puede transformar la percepción de una marca, haciéndola más cercana al cliente. Fue mi primer gran acercamiento al marketing inmersivo.</p>
 
-            <p>La arquitectura del sistema está dividida por clases. Por un lado, se manejan las ventanas (como <code>Concesionaria</code>, <code>Catalogo</code> y <code>Ventas</code>) y, por otro, la lógica de conexión a la base de datos. La navegación entre las ventanas se logra mediante la conexión de eventos (señales y slots) de PySide6, permitiendo al usuario moverse de forma fluida entre el menú principal, el catálogo de autos y el formulario de compra.</p>
-
-            <p>En el módulo de ventas se ingresan los datos del cliente (cédula, teléfono, correo), se selecciona el modelo del vehículo y el sistema calcula automáticamente el subtotal, el IVA y el total a pagar. Una vez confirmada la compra, los datos se envían mediante consultas SQL a una base de datos MySQL local, gestionada a través de XAMPP. De esta forma, cada transacción queda registrada permanentemente en phpMyAdmin, garantizando la persistencia de la información.</p>
-            
-            <h3>Características principales</h3>
-            <ul>
-                <li>Diseño de interfaces gráficas amigables con Qt Designer.</li>
-                <li>Programación Orientada a Objetos (clases, herencia y encapsulamiento).</li>
-                <li>Cálculo automatizado de subtotales, IVA y total a pagar.</li>
-                <li>Gestión y almacenamiento de datos en MySQL a través de XAMPP.</li>
-            </ul>
-            
-            <blockquote>
-                <p>«La programación orientada a objetos nos permite construir sistemas ordenados, reutilizables y fáciles de mantener.»</p>
-                <p>- Dalia Rojas</p>
-            </blockquote>
+            <h3>Video demostrativo</h3>
+            <figure>
+                <video class="video-vertical" src="video/download.mp4" controls width="200"></video>
+                <figcaption>Prueba de funcionamiento de la experiencia de Realidad Aumentada.</figcaption>
+            </figure>
         </article>
 
-        <p><a href="index.html">← Volver al inicio</a></p>
+        <!-- PROYECTO 2: POO CON QT DESIGNER -->
+        <article class="pagina-simple">
+            <h2>Proyecto de POO: Sistema de Ventas para Concesionaria</h2>
+            <p>Publicado el <time datetime="2026-11-25">25 de noviembre de 2026</time> por Dalia</p>
+            
+            <h3>Problema / Objetivo</h3>
+            <p>Crear un sistema automatizado para gestionar las ventas de una concesionaria de autos. El proceso manual de calcular impuestos (IVA) y registrar los datos del cliente era propenso a errores. El objetivo era crear una herramienta rápida, precisa y fácil de usar que centralizara la información.</p>
+
+            <h3>Mi Rol</h3>
+            <p>Diseñé la interfaz gráfica y programé la lógica del sistema. Fui responsable de conectar la aplicación de escritorio con la base de datos y de asegurar que los cálculos financieros se realizaran correctamente.</p>
+
+            <h3>El Proceso</h3>
+            <p>Utilicé Qt Designer para diseñar las ventanas (Bienvenida, Catálogo y Ventas). En Python, apliqué Programación Orientada a Objetos (POO) para crear las clases del sistema. Luego, a través de la librería PySide6, conecté los botones y eventos (señales y slots). Por último, configuré XAMPP y MySQL para crear la base de datos donde se guardarían los registros de cada compra.</p>
+
+            <h3>Resultados y Aprendizajes</h3>
+            <p>Logré un sistema totalmente funcional que calcula subtotales, IVA y totales, y guarda la factura en la base de datos al instante. Aprendí muchísimo sobre la estructuración de código (separar la lógica visual de la lógica de datos) y sobre la importancia de las bases de datos relacionales para la persistencia de la información.</p>
+
+            <h3>Video demostrativo</h3>
+            <figure>
+                <video src="video/rea1.mp4" controls width="600"></video>
+                <figcaption>Funcionamiento completo del sistema, desde la interfaz hasta el guardado en MySQL.</figcaption>
+            </figure>
+        </article>
+
+        <p style="text-align: center; margin-top: 2rem;"><a href="index.html">← Volver al inicio</a></p>
     </main>
     
     <footer>
         <p>&copy; 2026 Dalia Rojas. Todos los derechos reservados</p>
-        <p>Última actualización: <time datetime="2026-12-01">01 de diciembre de 2026</time></p>
+        <p>Última actualización: <time datetime="2026-12-03">03 de diciembre de 2026</time></p>
     </footer>
 </body>
 </html>

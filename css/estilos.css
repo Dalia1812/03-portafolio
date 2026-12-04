@@ -1,243 +1,538 @@
-/* Hoja de estilos del blog personal */
-/* Importar dos fonts para google. Inter para el texto y Poppins para títulos*/
+/* =========================================
+   PORTAFOLIO DE DALIA - CSS FINAL (DINÁMICO)
+   ========================================= */
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap");
-/* Crear variables*/
-:root{
-    /* Colores */
-    --color-primario: #b586b5;
-    --color-primario-oscuro: #8e658e;
-    --color-fondo: #faf5fa;
-    --color-superficie: #ffffff;
-    --color-texto: #3d2c3d;
-    --color-texto-suave: #7a647a;
-    --color-borde: #ecdcec; 
-    /* Tipografía */
-    --fuente-texto: "Inter", system-ui, sans-serif;
-    --fuente-titulos: "Poppins", system-ui, sans-serif;
-    /* Medidas*/
+
+/* 1. VARIABLES (Colores y medidas) */
+:root {
+    --color-primario: #b586b5;         /* Malva pastel */
+    --color-primario-oscuro: #8e658e;  /* Malva oscuro */
+    --color-fondo: #fcf9fc;            /* Fondo casi blanco */
+    --color-superficie: #ffffff;       /* Blanco puro para tarjetas */
+    --color-texto: #3d2c3d;            /* Ciruela oscuro para textos */
+    --color-borde: #ecdcec;            /* Borde clarito */
+    
+    --fuente-texto: "Inter", sans-serif;
+    --fuente-titulos: "Poppins", sans-serif;
+    
     --ancho-contenido: 960px;
-    /* Tarjetas*/
     --radio: 12px;
-    --sombra: 0 2px 8px rgba(0, 0, 0, 0.8);
-    --sombra-fuerte: 0 8px 20px rgba(0, 0, 0, 0.12);
+    --sombra: 0 4px 12px rgba(181, 134, 181, 0.1);
 }
-/*correccion del calculo del tamaño de las cajas(box)*/
-*,
-*::before,
-*::after {
+
+/* 2. ESTILOS BASE */
+*, *::before, *::after {
     box-sizing: border-box;
 }
-/*estilo para todo el body*/
+
 body {
-    /*background-color: #f4f6f8;*/
-    background-color:var(--color-fondo);
+    background-color: var(--color-fondo);
     color: var(--color-texto);
     margin: 0;
     font-family: var(--fuente-texto);
-    font-size: 1rem;
     line-height: 1.6;
 }
-/* estilos para el titulo */
-h1,h2,h3{
+
+h1, h2, h3, h4 {
     font-family: var(--fuente-titulos);
-    color: var(--color-texto);
     line-height: 1.2;
 }
-h1{
-    font-size: 2.5rem;
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.8rem; }
+
+/* Estilo general de los h3 (para el resto de páginas) */
+h3 { 
+    font-size: 1.3rem; 
+    color: var(--color-primario-oscuro); 
+    margin-top: 2rem;
 }
-h2{
-    font-size: 1.75rem;
-}
-h3{
-    font-size: 1.25rem;
-}
-/* estilos a los enlaces */
+
 a {
-    color: var(--color-primario);
+    color: var(--color-primario-oscuro);
     text-decoration: none;
     font-weight: 600;
 }
 a:hover {
-    color: var(--color-primario-oscuro);
+    color: var(--color-primario);
     text-decoration: underline;
 }
-/*contenido*/
-main{
+
+/* 3. HEADER Y MENÚ (Estilo editorial) */
+header {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18), transparent 45%),
+        linear-gradient(120deg, var(--color-primario-oscuro), var(--color-primario));
+    color: var(--color-superficie);
+    padding: 1.25rem 1.5rem 2.75rem;
+    border-bottom: 4px solid var(--color-borde);
+}
+
+header > h1,
+header > p {
+    max-width: var(--ancho-contenido);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+header h1 {
+    color: var(--color-superficie);
+    margin-top: 1.5rem;
+    margin-bottom: 0.35rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--color-superficie);
+    letter-spacing: -0.02em;
+}
+
+header p {
+    margin-bottom: 0;
+    padding-left: 1.25rem;
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+nav {
     max-width: var(--ancho-contenido);
     margin: 0 auto;
-    padding: 2rem 1.5rem;
-    /*border: 2px dashed var(--color-primario);*/
 }
-/*encabezados*/
-header {
-    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
-    color: #fff;
-    text-align: center;
-    padding: 3rem 1.5rem 1.5rem;
-}
-header h1{
-    color: #fff;
-    margin: 0 0 0.5rem;
-}
-header p{
-    margin: 0 0 1.5rem;
-    opacity: 0.9;
-}
-/*menu*/
-nav ul{
+
+nav ul {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 1.4rem;
     list-style: none;
-    margin: 0;
     padding: 0;
+    margin: 0;
 }
-/*menu convertir a los enlaces botones*/
-nav a{
-    display: block;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    color: #fff;
-    transition: background--color 0.2s;
+
+nav a {
+    position: relative;
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
 }
-nav a:hover{
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #fff;
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-superficie);
+    transition: width 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--color-superficie);
     text-decoration: none;
 }
-nav a.activo{
-    background-color: #fff;
+
+nav a:hover::after,
+nav a.activo::after {
+    width: 100%;
+}
+
+nav a.activo {
+    color: var(--color-superficie);
+}
+
+/* 4. CONTENEDOR PRINCIPAL */
+main {
+    max-width: var(--ancho-contenido);
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* 5. CONTENEDORES (Proyectos, contacto, etc) */
+main > article, .pagina-simple, main > section {
+    background-color: var(--color-superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+/* =========================================
+   DISEÑO DINÁMICO PARA PROYECTOS, INICIO Y CONTACTO
+   ========================================= */
+main > article h3 {
+    display: inline-block;
+    background-color: #f5edf5;
+    color: var(--color-primario-oscuro);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+    border-left: 4px solid var(--color-primario);
+}
+
+main > article p,
+.perfil-texto p,
+main > section > p:not([style]) {
+    color: #4a3b4a;
+    text-align: justify;
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-borde);
+}
+
+main > article > h2,
+.perfil-texto h2,
+main > section > h2 {
+    margin-top: 0;
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--color-borde);
     color: var(--color-primario);
 }
-/*tarjetas*/
-.tarjetas{
+
+/* 6. TARJETAS DEL INDEX */
+.tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
+    margin-top: 1.5rem;
 }
-.tarjeta{
+.tarjeta {
     background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
-    box-shadow: var(--sombra);
     padding: 1.5rem;
-    transition: transform 0.2s, box-shadow 0.2s;
-    display: flex;
-    flex-direction: column;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
 }
-.tarjeta h3{
-    margin-top: 0;
+.tarjeta:hover {
+    transform: translateY(-5px);
 }
-.tarjeta time{
-    color: var(--color-texto-suave);
-    font-size: 0.875rem;
-}
-.tarjeta:hover{
-    transform: translateY(-4px);
-    box-shadow: var(--sombra-fuerte);
-}
-.tarjeta .boton{
-    margin-top: auto;
-    align-self: flex-start;
-}
-.boton{
+.tarjeta h3, .tarjeta h4 { margin-top: 0; }
+
+/* 7. BOTONES */
+.boton {
     display: inline-block;
     background-color: var(--color-primario);
-    color: #fff;
-    padding: 0.6rem 1.25rem;
+    color: #fff !important;
+    padding: 0.8rem 1.8rem;
     border-radius: 999px;
     transition: background-color 0.2s;
-}
-.boton:hover{
-    background-color: var(--color-primario-oscuro);
-    color: #fff;
     text-decoration: none;
 }
-main > article{
-    background-color: var(--color-superficie);
-    border-radius: var(--radio);
-    box-shadow: var(--sombra);
-    padding: 2rem;
+.boton:hover {
+    background-color: var(--color-primario-oscuro);
 }
-main > article > h2{
-    margin-top: 0;
-}
-/*Imagenes responsive*/
-img{
+
+/* 8. IMÁGENES, VIDEOS Y GALERÍA */
+img {
     max-width: 100%;
     height: auto;
     border-radius: var(--radio);
     display: block;
-    margin: 0 auto;
+    margin: 1rem auto;
 }
+
 video {
-    max-width: 100%;
+    width: 100%;
+    max-width: 560px;
+    max-height: 420px;
     height: auto;
-    border-radius: var(--radio);
+    object-fit: contain;
     display: block;
-    margin: 0 auto;
+    margin: 1.5rem auto 0.6rem;
+    border-radius: var(--radio);
+    border: 3px solid var(--color-superficie);
+    outline: 1px solid var(--color-borde);
+    box-shadow: 0 10px 25px rgba(142, 101, 142, 0.18);
+    background-color: var(--color-texto);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, outline-color 0.3s ease;
 }
-figure{
-    margin: 1.5rem 0;
+
+video:hover {
+    transform: translateY(-3px);
+    outline-color: var(--color-primario);
+    box-shadow: 0 14px 30px rgba(142, 101, 142, 0.28);
 }
-figcaption{
-    margin-top: 0.5rem;
-    color: var(--color-texto-suave);
-    font-size: 0.875rem;
+
+video.video-vertical {
+    max-width: 300px;
+    max-height: none;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+}
+
+figure:has(video.video-vertical) {
+    max-width: 300px;
+}
+
+figure { margin: 1.5rem 0; }
+figcaption {
+    color: var(--color-primario-oscuro);
+    font-size: 0.9rem;
     text-align: center;
-}
-blockquote{
-    margin: 1.5rem 0;
-    padding: 1rem 1.5rem;
-    background-color: var(--color-fondo);
-    border-left: 4px solid var(--color-primario);
-    border-radius: 0 var(--radio) var(--radio) 0;
     font-style: italic;
 }
-blockquote p{
-    margin: 0.25rem 0;
-}
-/*tabla*/
-table{
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-}
-th, td{
-    padding: 0.75rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--color-borde);
-}
-thead th{
-    background-color: var(--color-primario);
-    color: #fff;
-}
-caption{
-    caption-side: top;
-    padding-bottom: 0.75rem;
-    font-weight: 600;
-    text-align: left;
-}
-tbody td:hover{
+
+figure:has(video) {
+    max-width: 580px;
+    margin: 1.5rem auto;
     background-color: var(--color-fondo);
-}
-.pagina-simple{
-    background-color: var(--color-superficie);
-    border-radius: var(--radio);
+    padding: 0.75rem 0.75rem 0.9rem;
+    border-radius: calc(var(--radio) + 4px);
+    border: 1px solid var(--color-borde);
     box-shadow: var(--sombra);
-    padding: 2rem;
 }
+
+figure:has(video) video {
+    margin: 0 auto 0.65rem;
+    box-shadow: none;
+}
+
+figure:has(video) figcaption {
+    font-style: normal;
+    font-size: 0.88rem;
+    color: var(--color-texto);
+    opacity: 0.85;
+}
+
+/* --- GALERÍA --- */
 .galeria {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 columnas iguales */
-    gap: 1rem; /* Espacio entre fotos */
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.galeria figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radio);
+    border: 4px solid #fff;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease;
+}
+
+.galeria figure:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(181, 134, 181, 0.25);
 }
 
 .galeria img {
     width: 100%;
-    height: 250px; /* Todas tendrán la misma altura */
-    object-fit: cover; /* Se adaptan sin deformarse */
+    height: 250px;
+    object-fit: cover;
+    margin: 0;
+    transition: transform 0.4s ease;
+}
+
+.galeria figure:hover img {
+    transform: scale(1.1);
+}
+
+.galeria figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 10px 14px;
+    font-family: var(--fuente-titulos);
+    font-size: 0.9rem;
+    color: var(--color-superficie);
+    background: color-mix(in srgb, var(--color-texto) 78%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.galeria figure:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 9. DISEÑO DEL PERFIL (Para el index y sobre-mi) */
+.perfil-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.perfil-foto {
+    flex-shrink: 0;
+}
+
+.perfil-inicio img, .perfil-cabecera img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--color-borde);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.perfil-inicio img:hover, .perfil-cabecera img:hover {
+    transform: scale(1.03);
+    border-color: var(--color-primario);
+}
+
+.perfil-texto {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* 10. ETIQUETAS (Píldoras de habilidades) */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+}
+.etiquetas li {
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.etiquetas li:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-primario-oscuro);
+    border-color: var(--color-primario-oscuro);
+    color: var(--color-superficie);
+}
+
+/* 11. FORMULARIO DE CONTACTO (Dinamismo puro CSS) */
+form {
+    position: relative;
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    padding: 1.75rem;
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
     border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primario-oscuro), var(--color-primario));
+}
+form p {
+    margin-bottom: 1.1rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+form p:focus-within {
+    background-color: #f5edf5;
+}
+form p:focus-within label {
+    color: var(--color-primario-oscuro);
+    transform: translateX(3px);
+}
+label {
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: var(--color-texto);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--color-borde);
+    border-radius: 8px;
+    font-family: var(--fuente-texto);
+    font-size: 0.95rem;
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+input:hover, select:hover, textarea:hover {
+    border-color: var(--color-primario);
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primario-oscuro);
+    background-color: var(--color-superficie);
+    box-shadow: 0 0 0 4px rgba(181, 134, 181, 0.22);
+    transform: translateY(-1px);
+}
+input:required:valid, textarea:required:valid {
+    border-left: 4px solid var(--color-primario);
+}
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(120deg, var(--color-primario-oscuro), var(--color-primario));
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: var(--fuente-titulos);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(142, 101, 142, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(142, 101, 142, 0.32);
+    filter: brightness(1.04);
+}
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* 12. PIE DE PÁGINA */
+footer {
+    background-color: var(--color-texto);
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}
+
+/* 13. RESPONSIVE (Para celulares) */
+@media (max-width: 768px) {
+    .galeria { grid-template-columns: 1fr; }
+    .perfil-inicio, .perfil-cabecera { 
+        flex-direction: column; 
+        text-align: center; 
+    }
+    .perfil-texto {
+        min-width: 0;
+    }
+    form {
+        padding: 1.25rem 1rem;
+    }
+    main > article h3 {
+        display: block;
+        text-align: center;
+    }
+    main > article p,
+    .perfil-texto p,
+    main > section > p:not([style]) {
+        padding-left: 0;
+        border-left: none;
+    }
+}
+@media (min-width: 769px) {
+    .tarjetas .tarjeta:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.75rem);
+    }
 }
